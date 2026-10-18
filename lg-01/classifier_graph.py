@@ -94,7 +94,10 @@ def general_answer(state: GraphState) -> dict:
 # [PY] -> str means this function returns a string
 def route_question(state: GraphState) -> str:
     # TODO: read state["route"] and return either "technical_answer" or "general_answer"
-    pass
+    route = state["route"]
+    if route == "technical" : 
+        return "technical_answer" 
+    return "general_answer"
 
 
 # ── 5. Build the graph ────────────────────────────────────────────────────────
@@ -112,7 +115,7 @@ builder.add_edge(START, "classify")
 # [LG] add_conditional_edges(from, routing_fn, {return_value: destination_node})
 #      The routing_fn reads the state and returns one of the keys in the dict below.
 builder.add_conditional_edges(
-    "classify",
+    "classify", # from this node
     route_question,
     {
         "technical_answer": "technical_answer",
