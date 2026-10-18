@@ -38,8 +38,9 @@ llm = ChatOllama(model="llama3.2:3b")
 
 def classify(state: GraphState) -> dict:
     # TODO: call the LLM with this prompt:
-    #   "Is this question technical or general? Reply with ONLY one word: technical or general.\nQuestion: {state['user_input']}"
-    # Then return {"route": <the llm response, stripped and lowercased>}
+    #   "Is this question technical or general? 
+    #   Reply with ONLY one word: technical or general.\nQuestion: {state['user_input']}"
+    #   Then return {"route": <the llm response, stripped and lowercased>}
     prompts = [
         SystemMessage("""
         You must classify whether the user question is technical or general. 
