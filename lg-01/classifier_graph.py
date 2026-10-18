@@ -40,26 +40,28 @@ def classify(state: GraphState) -> dict:
     # TODO: call the LLM with this prompt:
     #   "Is this question technical or general? Reply with ONLY one word: technical or general.\nQuestion: {state['user_input']}"
     # Then return {"route": <the llm response, stripped and lowercased>}
-    system_message = "You must classify whether the user question is technical or general. reply ONLY with one word: techincal or general. no periods or characters"
     prompts = [
-        SystemMessage(system_message),
-        HumanMessage(state.user_input)
+        SystemMessage("""
+        You must classify whether the user question is technical or general. 
+        Reply ONLY with one word: techincal or general. 
+        No periods or characters"""),
+        HumanMessage(state["user_input"]) # not state.user_input, similar to hashmaps ig
     ]
 
     result = llm.invoke(prompts)
-
-    if (result.content.lower() in ('technical', 'general') ):
-        return {"route" : result.content.lower()}
-    else:
-        logger.log('retry??')
-        # what do i do
-    pass
+    route = result.content.lower().strip().strip(".")
+    if (route not in ('technical', 'general') ):
+        route = 'general'
+        # default to general but is this a good practice? 
+        # what if the AI genuinely was going to answer techincal but it says 'deeply technical'
+    return { "route" : route }
 
 
 def technical_answer(state: GraphState) -> dict:
     # TODO: call the LLM with a prompt that tells it to answer technically and in depth.
     # Use state["user_input"] as the question.
     # Return {"answer": <the llm response>}
+
     pass
 
 
