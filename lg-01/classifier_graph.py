@@ -11,7 +11,7 @@
 
 from typing import TypedDict                         # [PY] TypedDict = typed object/dict
 from langchain_ollama import ChatOllama
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import StateGraph, START, END   # [LG] the graph builder + sentinel nodes
 
 
@@ -40,7 +40,19 @@ def classify(state: GraphState) -> dict:
     # TODO: call the LLM with this prompt:
     #   "Is this question technical or general? Reply with ONLY one word: technical or general.\nQuestion: {state['user_input']}"
     # Then return {"route": <the llm response, stripped and lowercased>}
-    baseLLM = ChatOllama(model="llama3.2:3b")
+    system_message = "You must classify whether the user question is technical or general. reply ONLY with one word: techincal or general. no periods or characters"
+    prompts = [
+        SystemMessage(system_message),
+        HumanMessage(state.user_input)
+    ]
+
+    result = llm.invoke(prompts)
+
+    if (result.content.lower() in ('technical', 'general') ):
+        return {"route" : result.content.lower()}
+    else:
+        logger.log('retry??')
+        # what do i do
     pass
 
 
