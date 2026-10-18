@@ -61,15 +61,30 @@ def technical_answer(state: GraphState) -> dict:
     # TODO: call the LLM with a prompt that tells it to answer technically and in depth.
     # Use state["user_input"] as the question.
     # Return {"answer": <the llm response>}
+    prompts = [
+        SystemMessage("""
+        You must answer user's question in depth and fully technical
+        """),
+        HumanMessage(state["user_input"])
+    ]
 
-    pass
+    result = llm.invoke(prompts)
+    return { "answer" : result.content }
 
 
 def general_answer(state: GraphState) -> dict:
     # TODO: call the LLM with a prompt that tells it to keep the answer simple and friendly.
     # Use state["user_input"] as the question.
     # Return {"answer": <the llm response>}
-    pass
+    prompts = [
+        SystemMessage("""
+        You must answer user's question simply, in friendly manner and answer in general, not-technical. 
+        """),
+        HumanMessage(state["user_input"])
+    ]
+
+    result = llm.invoke(prompts)
+    return { "answer" : result.content }
 
 
 # ── 4. Routing function ───────────────────────────────────────────────────────
