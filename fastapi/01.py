@@ -3,6 +3,7 @@
 # i.e: uvicorn 01:app --reload
 
 from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 import asyncio
 
@@ -23,7 +24,7 @@ class ChatRequest(BaseModel):
     message: str
 
 @app.post("/agent/chat")
-async def chat(req: ChatRequest):
+async def agent_chat(req: ChatRequest):
     body = req.message
 
     await asyncio.sleep(1) # we mimicking a 1s wait
@@ -31,3 +32,18 @@ async def chat(req: ChatRequest):
         "answer": f"Processed: {body}"
     }
 
+# Exercise 03
+@app.post("/agent/progress")
+async def agent_progress():
+
+    async def event_generator():
+        for i in range(3):
+            await asyncio.sleep(1)
+            if i == 1: yield ("Starting analysis...")
+            elif i == 2: yield ("Fetching...")
+            elif i == 3: yield ("Done!")
+        await asyncio.sleep(1)
+        yield ("Thats it, what else do you want..")
+    
+    return StreamingResponse(event_generator(), media_type="text/plain")
+    
