@@ -36,13 +36,16 @@ async def agent_chat(req: ChatRequest):
 @app.get("/agent/progress")
 async def agent_progress():
 
+    messages = [
+        "Starting analysis...",
+        "Fetching... ",
+        "Done",
+        "Thats it.. what else do you wan?"
+    ]
     async def event_generator():
-        for i in range(3):
-            if i == 0: yield ("Starting analysis...\n")
-            elif i == 1: yield ("Fetching...\n")
-            elif i == 2: yield ("Done!\n")
+        for m in messages:
+            yield(m + "\n")
             await asyncio.sleep(1)
-        yield (f"Thats it, what else do you want..\n")
-    
+                
     return StreamingResponse(event_generator(), media_type="text/plain")
     
