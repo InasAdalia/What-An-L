@@ -43,11 +43,13 @@ default:
 # [CI] Every top-level key that isn't a reserved keyword (stages, variables, default, ...) is a JOB.
 #      A job = name + stage + script. Pass/fail = the exit code of each script line.
 
-lint: # is this only for python. in my java project i didnt have to do this pon
+lint: 
   stage: lint
   script:
-    # compileall catches syntax errors without running the code.
+    # compileall compiles + catches syntax errors without running the code.
+    # but it doesnt catch type mismatches, missing imports and undefined variables/methods
     # Real projects use `ruff check .` here (a linter, like ESLint for Python).
+    # in Exercise 3 i will attempt ruff checks in this stage
     - python -m compileall -q "$SAMPLE_DIR"
 
 unit-test: 
