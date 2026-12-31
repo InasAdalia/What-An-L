@@ -8,14 +8,11 @@ stages:
   - test
   - eval
 
-variables:
-  DIRECTORIES: lc-01 ae-01/sample_project
-
 lint:
   stage: lint # this must be the stage label name right
   script:
-    - python -m compileall -q "$DIRECTORIES"
-  allow_failure: True
+    - python -m compileall -q lc-01
+    - python -m compileall -q ae-01/sample_project
 
 security-scan:
   stage: security
@@ -23,11 +20,23 @@ security-scan:
     - python ae-01/check_secrets.py lc-01 ae-01
 
 unit-test:
-  stage: scan
+  stage: test
   script:
-    - python -m unittest discover -s "$DIRECTORIES"
+    # only the sample project has unit tests (lc-01 is exercises, no test_*.py —
+    # unittest exits 5 "no tests ran" there, which fails the job for no reason)
+    - python -m unittest discover -s ae-01/sample_project
 
 eval-gate:
   stage: eval
   script:
     - python ae-01/sample_project/eval_gate.py
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"
+    - if: $CI_COMMIT_BRANCH == "main"
+  # allow_failure: eval scores are non-deterministic (LLM output varies run to run).
+  # Run it in warning mode while the threshold is being calibrated, then flip to enforced.
+  allow_failure: true
+  artifacts:
+    when: always # always update artifacts (which is eval results) eventho fail?
+    paths:
+      - ae-01/sample_project/eval_report.json

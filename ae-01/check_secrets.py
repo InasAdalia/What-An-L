@@ -22,6 +22,8 @@ def scan_file(file):
     found_secrets = []
 
     for i, line in enumerate(file.read_text().splitlines(), start=1):
+        if "# nosecret" in line:
+            continue  # deliberate example/allowlisted — not a leak
         m = re.search(r"(\w+)\s*[=:]\s*\"[^\"]*\"", line)
         if m:
             name = m.group(1)

@@ -9,7 +9,7 @@
 # Try it (from the repo root):
 #   python ae-01/03_config_and_secrets.py                    # fails fast: missing variables
 #   export DATABRICKS_HOST="https://fake-workspace.example.com"
-#   export DATABRICKS_TOKEN="FAKE-TOKEN-FOR-TESTING-123456"
+#   export DATABRICKS_TOKEN="FAKE-TOKEN-FOR-TESTING-123456"  # nosecret — deliberate teaching example
 #   python ae-01/03_config_and_secrets.py                    # works, token is masked
 #
 # [CI] Docs — CI/CD variables: https://docs.gitlab.com/ci/variables/
@@ -20,14 +20,13 @@ import os
 import sys
 
 # ✗ NEVER do this — the token ends up in git history forever, even if you delete it later:
-#   DATABRICKS_TOKEN = "dapi1234..."
+#   DATABRICKS_TOKEN = "dapi1234..."  # nosecret — deliberate teaching example
 #
 # ✓ Read it from the environment.
 # [PY] os.environ.get("X")  ≈  process.env.X  in Node.  Returns None if missing (JS: undefined).
 
 REQUIRED_VARS = ["DATABRICKS_HOST", "DATABRICKS_TOKEN"]
 
-DUMMY_TOKEN="yoyoyooo"
 
 # Non-secret config can have safe defaults.
 MODEL_NAME = os.environ.get("MODEL_NAME", "llama3.2:3b")
