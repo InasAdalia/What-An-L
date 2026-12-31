@@ -1,0 +1,12 @@
+# Base indexing config — shared defaults (≈ AIRFD configs/base/<group>/)
+# Environment files override individual leaves; mappings deep-merge.
+
+indexing:
+  source_data: "lc-03/data/kb_articles.json"
+  index_output_dir: "lc-03/faiss_index"
+  splitter:
+    chunk_size: 200
+    chunk_overlap: 40
+  embedding:
+    model: "nomic-embed-text"
+    provider: "ollama"

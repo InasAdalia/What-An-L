@@ -12,6 +12,14 @@
 - Modules here are called **AE-xx** (Agent Engineering). LangChain days are called **LC Day x**.
 - Where a topic overlaps, the LangChain roadmap teaches the code; this roadmap adds the enterprise layer on top. Nothing is taught twice.
 
+> **Update (Dec 2025):** since joining the AIRFD project, the objective has sharpened —
+> not just learn concepts, but get the **mini experience of building AI-engineering
+> projects** myself. Modules use **varied domains** (helpdesk KB, support tickets, docs
+> search — not always fleet telemetry) so the pattern transfers, while keeping
+> **enterprise structure** where it matters: config-split YAMLs, pipeline-style jobs,
+> offline-produced artifacts consumed online, exit-code contracts. Each module's doc maps
+> its pieces to real-world equivalents (AIRFD where relevant, generic patterns otherwise).
+
 ### The lifecycle we are learning (from the team whiteboard)
 
 ![agentic ai workflow](image.png)
@@ -34,7 +42,7 @@ Create Context → Publish & Connect Context in UC → Build Agent → Quality �
 
 ## Combined Timeline (both roadmaps interleaved)
 
-Progress so far: **LC Day 1 done** (chatbot with memory, trimming + summary, `lc-01/ex-02.py`).
+Progress so far: **LC Day 1 done** (chatbot with memory, `lc-01/ex-02.py`) · **AE-01 done** (CI pipeline, secret scanner, eval gate, `ae-01/` merged to main) · **FastAPI mini-lab done** (`fastapi/01.py`).
 
 | Global day | Roadmap | Topic | Work folder |
 |---|---|---|---|

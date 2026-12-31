@@ -1,0 +1,6 @@
+# Local overrides only — leaves that differ from base.
+# (≈ AIRFD configs/dev/<group>/ — say only what changes, inherit the rest)
+
+indexing:
+  splitter:
+    chunk_overlap: 20   # local experiment: smaller overlap than base
