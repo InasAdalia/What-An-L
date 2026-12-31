@@ -1,0 +1,33 @@
+# doing this for AE-01 Exercise 3
+# my main souce of reerence is hte 01_example.gitlab-ci.yml
+
+
+stages: 
+  - lint
+  - security
+  - test
+  - eval
+
+variables:
+  DIRECTORIES: lc-01 ae-01/sample_project
+
+lint:
+  stage: lint # this must be the stage label name right
+  script:
+    - python -m compileall -q "$DIRECTORIES"
+  allow_failure: True
+
+security-scan:
+  stage: security
+  script:
+    - python ae-01/check_secrets.py lc-01 ae-01
+
+unit-test:
+  stage: scan
+  script:
+    - python -m unittest discover -s "$DIRECTORIES"
+
+eval-gate:
+  stage: eval
+  script:
+    - python ae-01/sample_project/eval_gate.py
