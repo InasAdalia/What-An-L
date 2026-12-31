@@ -19,7 +19,7 @@ def classify_severity(record: Dict) -> str:
     """Classify engine temperature into low / medium / high severity."""
     temp = record["engine_temp_c"]
     if temp >= 110:
-        return "high"
+        return "medium"
     if temp >= 100:
         return "medium"
     return "low"
