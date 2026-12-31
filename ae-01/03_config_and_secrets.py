@@ -15,6 +15,7 @@
 # [CI] Docs — CI/CD variables: https://docs.gitlab.com/ci/variables/
 # [DB] Docs — Databricks secrets: https://docs.databricks.com/aws/en/security/secrets/
 
+from ast import Name
 import os
 import sys
 
@@ -26,16 +27,18 @@ import sys
 
 REQUIRED_VARS = ["DATABRICKS_HOST", "DATABRICKS_TOKEN"]
 
+DUMMY_TOKEN="yoyoyooo"
+
 # Non-secret config can have safe defaults.
 MODEL_NAME = os.environ.get("MODEL_NAME", "llama3.2:3b")
 
 
-def get_required_env(name: str) -> str:
-    value = os.environ.get(name)
+def get_required_env(key: str) -> str:
+    value = os.environ.get(key)
     if not value:
-        # Fail fast with a helpful message. Note: the message names the variable, never a value.
-        sys.exit(f"Missing environment variable {name}. "
-                 f"Locally: export {name}=...   In GitLab: Settings → CI/CD → Variables")
+        # Fail fast with a helpful message. Note: the message keys the variable, never a value.
+        sys.exit(f"Missing environment variable {key}. "
+                 f"Locally: export {key}=...   In GitLab: Settings → CI/CD → Variables")
     return value
 
 
