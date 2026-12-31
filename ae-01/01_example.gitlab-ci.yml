@@ -19,6 +19,7 @@
 #      If any job fails, later stages are skipped → the merge request shows a red pipeline.
 stages:
   - lint
+  - security-scan
   - test
   - eval
 
@@ -73,3 +74,8 @@ eval-gate: # is this part of our ai eng step or is this any python project
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event" # run this pipeline upon MRs only
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+security-scan:
+  stage: secret-scan
+  script:
+    - python ae-01/check_secrets.py lc-01 ae-01 # why did u include lc-01 and ae-01 in your example script
